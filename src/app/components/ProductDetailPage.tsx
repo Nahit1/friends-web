@@ -10,10 +10,7 @@ import { products, localize } from "../data/products";
 import { useLang } from "../i18n/LanguageProvider";
 
 type AccordionKey =
-  | "aciklama"
-  | "icindekiler"
-  | "analitikBilesenler"
-  | "besleyiciIlaveler";
+  "aciklama" | "icindekiler" | "analitikBilesenler" | "besleyiciIlaveler";
 
 const ACCORDION_KEYS: AccordionKey[] = [
   "aciklama",
@@ -41,7 +38,7 @@ export default function ProductDetailPage({
   const { id } = use(params);
   const { lang, t } = useLang();
   const found = products.find(
-    (p) => String(p.id) === id && p.animal === animal
+    (p) => String(p.id) === id && p.animal === animal,
   );
   const product = found ? localize(found, lang) : undefined;
 
@@ -61,6 +58,7 @@ export default function ProductDetailPage({
   if (!product) notFound();
 
   const galleryImages = Array.from({ length: 5 }, () => product.image);
+  const why = t.products.why[product.type as keyof typeof t.products.why];
 
   const toggle = (k: AccordionKey) => setOpenKey(openKey === k ? null : k);
 
@@ -260,11 +258,6 @@ export default function ProductDetailPage({
             padding: 0 40px;
             text-align: center;
           }
-          .why-eyebrow {
-            font-size: 18px;
-            color: #2d2d2d;
-            margin-bottom: 14px;
-          }
           .why-title {
             font-family: var(--font-signika), Arial, Helvetica, sans-serif;
             font-size: 30px;
@@ -340,7 +333,8 @@ export default function ProductDetailPage({
                 className="detail-arrow detail-arrow-left"
                 onClick={() =>
                   setCurrentImage(
-                    (i) => (i - 1 + galleryImages.length) % galleryImages.length
+                    (i) =>
+                      (i - 1 + galleryImages.length) % galleryImages.length,
                   )
                 }
               >
@@ -408,7 +402,11 @@ export default function ProductDetailPage({
                 style={{ width: "290px", height: "90px", objectFit: "contain" }}
               />
               <Image
-                src={animal === "dog" ? "/images/dog-food.png" : "/images/cat-food.png"}
+                src={
+                  animal === "dog"
+                    ? "/images/dog-food.png"
+                    : "/images/cat-food.png"
+                }
                 alt={`${animal === "dog" ? "Dog" : "Cat"} Food Complete & Balanced`}
                 width={288}
                 height={90}
@@ -449,16 +447,9 @@ export default function ProductDetailPage({
                 <br />
                 {t.products.friendshipTitle2}
               </h2>
-              <p className="friends-text">
-                {t.home.friendshipText1}
-              </p>
-              <p className="friends-text">
-                {t.home.friendshipText2}{" "}
-                Friends
-              </p>
-              <p className="friends-text">
-                {t.home.friendshipText3}
-              </p>
+              <p className="friends-text">{t.home.friendshipText1}</p>
+              <p className="friends-text">{t.home.friendshipText2} Friends</p>
+              <p className="friends-text">{t.home.friendshipText3}</p>
             </div>
             <div className="friends-bags">
               <Image
@@ -481,24 +472,27 @@ export default function ProductDetailPage({
 
         <section className="why-section">
           <div className="why-inner">
-            <p className="why-eyebrow">{t.products.whyEyebrow}</p>
-            <h2 className="why-title">{t.products.whyTitle}</h2>
-            <p className="why-paragraph">
-              {t.products.whyText}
-            </p>
-            <div className="why-features">
-              {FEATURE_ICONS.map((icon, i) => ({ icon, label: t.products.freeFrom[i] })).map(({ icon, label }, i) => (
-                <div key={i} className="why-feature">
-                  <Image
-                    src={icon}
-                    alt={label.replace(/\n/g, " ")}
-                    width={90}
-                    height={90}
-                  />
-                  <span className="why-feature-label">{label}</span>
-                </div>
-              ))}
-            </div>
+            <h2 className="why-title">{why.title}</h2>
+            <p className="why-paragraph">{why.text}</p>
+            {/* "İçermez" ikonları mamalara ait; kedi kumunda gösterilmez. */}
+            {product.type !== "kum" && (
+              <div className="why-features">
+                {FEATURE_ICONS.map((icon, i) => ({
+                  icon,
+                  label: t.products.freeFrom[i],
+                })).map(({ icon, label }, i) => (
+                  <div key={i} className="why-feature">
+                    <Image
+                      src={icon}
+                      alt={label.replace(/\n/g, " ")}
+                      width={90}
+                      height={90}
+                    />
+                    <span className="why-feature-label">{label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       </main>

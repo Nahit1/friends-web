@@ -98,10 +98,20 @@ const tr = {
     ],
     friendshipTitle1: "GERÇEK DOSTLUK,",
     friendshipTitle2: "GERÇEK BAKIM!",
-    whyEyebrow: "Neden Friends?",
-    whyTitle: "Az Tahıllı ve Sağlıklı Mama",
-    whyText:
-      "Sevimli dostlarımızın doğal yaşam şartlarına uygun şekilde beslenip, daha sağlıklı yaşayabilmeleri için beslenme uzmanlarımızla birlikte, tahıl oranı düşürülmüş hipoalerjenik özel bir formül hazırladık. Yüksek oranda sindirilebilir hayvansal protein kaynaklarına sahip Friends, sindirim ve alerji hassasiyetlerine karşı özel olarak geliştirilmiştir. Alerjik reaksiyonlarla ilişkili olan sığır eti, süt ürünleri, buğday, soya, patates, yapay tatlandırıcı, renklendirici, kimyasal aroma ve GDO içermez!",
+    why: {
+      kuru: {
+        title: "Neden Friends Kedi ve Köpek Kuru Mamaları?",
+        text: "Sevimli dostlarımızın sağlıklı, mutlu ve enerjik bir yaşam sürmesi için doğru beslenmenin önemini biliyoruz. Friends olarak, kedi ve köpeklerin beslenme ihtiyaçlarını gözeterek özenle geliştirilmiş kuru mama çeşitleri sunuyoruz. Kaliteli içerikler, dengeli besin değerleri ve farklı yaşam evrelerine uygun seçeneklerle dostlarımızın günlük beslenmesini destekliyoruz. Çünkü gerçek dostluk, onların ihtiyaçlarını anlamak ve her gün daha iyi bir yaşam sürmeleri için özen göstermektir. Friends, patili dostlarınızın mutluluğu için güvenilir beslenme anlayışını benimser.",
+      },
+      kum: {
+        title: "Neden Friends Bentonit Kedi Kumu?",
+        text: "Kedilerimizin mutluluğu kadar, temiz ve konforlu bir yaşam alanına sahip olmaları da bizim için önemli. Friends Bentonit Kedi Kumu, güçlü topaklanma, yüksek sıvı emme kapasitesi ve etkili koku kontrolü özellikleriyle kedileriniz için hijyenik, eviniz için daha temiz bir ortam sunmayı hedefler. Doğal bentonit yapısı sayesinde kolay temizlenir, günlük kum bakımını pratik hale getirir. Çünkü gerçek bakım, kedilerimizin ihtiyaçlarını en küçük ayrıntısına kadar düşünmekle başlar.",
+      },
+      yas: {
+        title: "Neden Friends Konserve Yaş Mamalar?",
+        text: "Her öğünün, sevimli dostlarımız için mutluluk dolu bir ana dönüşmesini istiyoruz. Friends konserve yaş mama çeşitleri, özenle hazırlanan lezzetli içerikleri ve kedilerin beslenme ihtiyaçlarına yönelik seçenekleriyle öğünlerine lezzet katıyor. Et ve balık içerikli farklı çeşitleriyle dostlarımızın damak zevkine hitap ederken, beslenme rutinlerini zenginleştirmeye yardımcı oluyor. Çünkü gerçek dostluk, onların mutluluğunu önemsemek ve her öğünde sevgimizi hissettirmektir.",
+      },
+    },
     dogFoodAlt: "Köpek Maması",
     catFoodAlt: "Kedi Maması",
   },
@@ -211,10 +221,20 @@ const en: Dictionary = {
     ],
     friendshipTitle1: "REAL FRIENDSHIP,",
     friendshipTitle2: "REAL CARE!",
-    whyEyebrow: "Why Friends?",
-    whyTitle: "Low-Grain, Healthy Food",
-    whyText:
-      "Together with our nutrition experts, we created a special hypoallergenic, reduced-grain formula so our beloved companions can eat in line with their natural way of life and live healthier. Rich in highly digestible animal protein sources, Friends is specially developed for pets with digestive and allergy sensitivities. It contains no beef, dairy products, wheat, soy, potatoes, artificial sweeteners, colourants, chemical flavourings or GMOs, which are associated with allergic reactions!",
+    why: {
+      kuru: {
+        title: "Why Friends Cat & Dog Dry Food?",
+        text: "We know how important proper nutrition is for our beloved pets to live healthy, happy, and energetic lives. At Friends, we offer carefully developed dry food for cats and dogs, designed to meet their nutritional needs. With quality ingredients, balanced nutritional values, and options suitable for different life stages, we support their everyday nutrition. Because true friendship means understanding their needs and caring for a better life every day. Friends embraces a reliable approach to nutrition for the happiness of your furry companions.",
+      },
+      kum: {
+        title: "Why Friends Bentonite Cat Litter?",
+        text: "Just as much as their happiness, we care about providing our cats with a clean and comfortable living environment. Friends Bentonite Cat Litter is designed to create a hygienic space for your cats and a cleaner home for you, thanks to its strong clumping, high liquid absorption capacity, and effective odor control. Its natural bentonite structure makes cleaning easier and simplifies everyday litter maintenance. Because real care begins with paying attention to even the smallest details of our cats' needs.",
+      },
+      yas: {
+        title: "Why Friends Canned Wet Food?",
+        text: "We want every meal to become a moment of happiness for our beloved pets. Friends canned wet food adds delicious variety to mealtimes with carefully prepared ingredients and options designed around cats' nutritional needs. Featuring different meat and fish varieties, our products appeal to their taste preferences while adding variety to their daily feeding routine. Because true friendship means caring about their happiness and making them feel loved with every meal.",
+      },
+    },
     dogFoodAlt: "Dog Food",
     catFoodAlt: "Cat Food",
   },
