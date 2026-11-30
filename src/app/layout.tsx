@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Signika } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "./i18n/LanguageProvider";
+import { getDictionary } from "./i18n/server";
 
 const signika = Signika({
   subsets: ["latin", "latin-ext"],
@@ -9,19 +11,25 @@ const signika = Signika({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Friends Pet Production | Your Friend's Best Friend",
-  description: "Friends Pet Production - Evcil hayvan maması ve bakım ürünleri",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getDictionary();
+  return {
+    title: "Friends Pet Production | Your Friend's Best Friend",
+    description: t.meta.description,
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { lang } = await getDictionary();
   return (
-    <html lang="tr" className={signika.variable}>
-      <body className="antialiased">{children}</body>
+    <html lang={lang} className={signika.variable} data-scroll-behavior="smooth">
+      <body className="antialiased">
+        <LanguageProvider initialLang={lang}>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }

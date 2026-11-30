@@ -5,27 +5,38 @@ import { useRouter, usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { HiMenu, HiX } from "react-icons/hi";
 import { FiSearch } from "react-icons/fi";
+import { useLang } from "../i18n/LanguageProvider";
+import ProductSearch from "./ProductSearch";
+import type { Dictionary } from "../i18n/dictionary";
+import LanguageSwitch from "./LanguageSwitch";
 
 type NavLink = {
   href: string;
   label: string;
-  submenu?: string[];
+  submenu?: { label: string; href?: string }[];
 };
 
-const navLinks: NavLink[] = [
-  { href: "#anasayfa", label: "Anasayfa" },
+const getNavLinks = (t: Dictionary): NavLink[] => [
+  { href: "#anasayfa", label: t.nav.home },
   {
     href: "/kedi",
-    label: "Kedi",
-    submenu: ["Kuru Mamalar", "Yaş Mamalar", "Kedi Kumları"],
+    label: t.nav.cat,
+    submenu: [
+      { label: t.nav.dryFood, href: "/kedi?tur=kuru" },
+      { label: t.nav.wetFood, href: "/kedi?tur=yas" },
+      { label: t.nav.catLitter, href: "/kedi?tur=kum" },
+    ],
   },
   {
-    href: "#kopek",
-    label: "Köpek",
-    submenu: ["Kuru Mamalar", "Yaş Mamalar"],
+    href: "/kopek",
+    label: t.nav.dog,
+    submenu: [
+      { label: t.nav.dryFood, href: "/kopek?tur=kuru" },
+      { label: t.nav.wetFood, href: "/kopek?tur=yas" },
+    ],
   },
-  { href: "#blog", label: "Blog" },
-  { href: "#iletisim", label: "İletişim" },
+  { href: "#blog", label: t.nav.blog },
+  { href: "#iletisim", label: t.nav.contact },
 ];
 
 const isHashLink = (href: string) => href.startsWith("#");
@@ -33,10 +44,12 @@ const isHashLink = (href: string) => href.startsWith("#");
 export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
+  const { t } = useLang();
+  const navLinks = getNavLinks(t);
   const onHome = pathname === "/";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeLink, setActiveLink] = useState(
-    pathname === "/kedi" ? "/kedi" : "#anasayfa"
+    pathname === "/kedi" || pathname === "/kopek" ? pathname : "#anasayfa"
   );
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -92,7 +105,7 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!onHome) {
-      setActiveLink(pathname === "/kedi" ? "/kedi" : "");
+      setActiveLink(pathname === "/kedi" || pathname === "/kopek" ? pathname : "");
       const handleScrollOnly = () => setScrolled(window.scrollY > 10);
       handleScrollOnly();
       window.addEventListener("scroll", handleScrollOnly);
@@ -131,6 +144,9 @@ export default function Navbar() {
     <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, boxShadow: scrolled ? "0 4px 12px rgba(0,0,0,0.1)" : "none", transition: "box-shadow 0.3s ease" }}>
       {/* Hover styles */}
       <style>{`
+        .nav-lang {
+          margin-left: 20px;
+        }
         .nav-link {
           transition: color 0.3s ease;
         }
@@ -212,6 +228,12 @@ export default function Navbar() {
           }
         }
         @media (max-width: 1125px) {
+          .nav-lang {
+            margin-left: 10px !important;
+          }
+          .nav-lang .lang-dd-chev {
+            display: none;
+          }
           .nav-blue-bar {
             width: 432px !important;
             gap: 11px !important;
@@ -363,13 +385,19 @@ export default function Navbar() {
                   >
                     {link.submenu.map((item) => (
                       <a
-                        key={item}
-                        href={link.href}
+                        key={item.label}
+                        href={item.href ?? link.href}
                         className="nav-dropdown-item"
                         onClick={(e) => {
                           e.preventDefault();
                           setOpenDropdown(null);
-                          handleNavigate(link.href);
+                          if (item.href) {
+                            setActiveLink(link.href);
+                            shouldScrollTopRef.current = true;
+                            router.push(item.href);
+                          } else {
+                            handleNavigate(link.href);
+                          }
                         }}
                         style={{
                           display: "block",
@@ -385,7 +413,7 @@ export default function Navbar() {
                             "color 0.2s ease, background-color 0.2s ease",
                         }}
                       >
-                        {item}
+                        {item.label}
                       </a>
                     ))}
                   </div>
@@ -462,10 +490,9 @@ export default function Navbar() {
             }}
             className="hidden md:block nav-search-bar"
           >
-            <input
-              type="text"
-              placeholder="Ürün Ara"
-              style={{
+            <ProductSearch
+              dropdown="down"
+              inputStyle={{
                 fontFamily: "Arial, Helvetica, sans-serif",
                 width: "100%",
                 height: "58px",
@@ -478,9 +505,7 @@ export default function Navbar() {
                 color: "#666",
                 outline: "none",
               }}
-            />
-            <button
-              style={{
+              buttonStyle={{
                 position: "absolute",
                 right: "3px",
                 top: "50%",
@@ -496,9 +521,16 @@ export default function Navbar() {
                 cursor: "pointer",
                 marginRight: "3px",
               }}
-            >
-              <FiSearch size={22} color="white" strokeWidth={3} />
-            </button>
+              buttonIcon={<FiSearch size={22} color="white" strokeWidth={3} />}
+            />
+          </div>
+
+          {/* Dil seçimi - desktop (arama kutusunun yanında) */}
+          <div
+            className="hidden md:block nav-lang"
+            style={{ flexShrink: 0, position: "relative", zIndex: 3 }}
+          >
+            <LanguageSwitch />
           </div>
 
           {/* Mobile Menu Button */}
@@ -574,6 +606,9 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <div style={{ marginTop: "4px" }}>
+            <LanguageSwitch variant="dark" />
+          </div>
         </div>
       )}
     </header>

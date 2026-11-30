@@ -1,12 +1,36 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import products from "../data/dryCatFood.json";
+import { use, useEffect, useRef, useState } from "react";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
+import { products as allProducts, localize } from "../data/products";
+import { useLang } from "../i18n/LanguageProvider";
 
-export default function KediPage() {
+type Props = {
+  animal: "cat" | "dog";
+  basePath: string;
+  hero?: { src: string; alt: string };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
+
+export default function ProductListPage({
+  animal,
+  basePath,
+  hero,
+  searchParams,
+}: Props) {
+  const { lang, t } = useLang();
+  const title = animal === "cat" ? t.products.catTitle : t.products.dogTitle;
+  const types = animal === "cat" ? ["kuru", "yas", "kum"] : ["kuru", "yas"];
+  const { tur } = use(searchParams);
+  const type =
+    typeof tur === "string" && types.includes(tur)
+      ? (tur as keyof typeof t.products.types)
+      : null;
+  const products = allProducts
+    .filter((p) => p.animal === animal && (!type || p.type === type))
+    .map((p) => localize(p, lang));
   const [filterOpen, setFilterOpen] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const filterRowRef = useRef<HTMLDivElement>(null);
@@ -22,7 +46,7 @@ export default function KediPage() {
       window.scrollTo(0, 0);
       document.documentElement.style.scrollBehavior = prev;
     });
-  }, []);
+  }, [type]);
 
   useEffect(() => {
     const update = () => {
@@ -37,7 +61,7 @@ export default function KediPage() {
       document.fonts.ready.then(update);
     }
     return () => window.removeEventListener("resize", update);
-  }, []);
+  }, [type, lang]);
 
   return (
     <>
@@ -273,17 +297,19 @@ export default function KediPage() {
         `}</style>
 
         <section className="kedi-banner">
-          <Image
-            className="kedi-cat-hero"
-            src="/images/kedi4.png"
-            alt="Kedi"
-            width={410}
-            height={550}
-            priority
-          />
+          {hero && (
+            <Image
+              className="kedi-cat-hero"
+              src={hero.src}
+              alt={hero.alt}
+              width={410}
+              height={550}
+              priority
+            />
+          )}
           <div className="kedi-banner-inner">
             <h1 ref={titleRef} className="kedi-banner-title">
-              Kedi Ürünleri
+              {type ? t.products.types[type] : title}
             </h1>
           </div>
         </section>
@@ -294,7 +320,7 @@ export default function KediPage() {
             onClick={() => setFilterOpen(!filterOpen)}
             aria-expanded={filterOpen}
           >
-            <span>Filtreler</span>
+            <span>{t.products.filters}</span>
             <svg
               width="22"
               height="18"
@@ -324,7 +350,7 @@ export default function KediPage() {
             {products.map((p) => (
               <a
                 key={p.id}
-                href={`/kedi/${p.id}`}
+                href={`${basePath}/${p.id}`}
                 className="kedi-product-card"
               >
                 <div className="kedi-product-image-wrap">
@@ -348,8 +374,8 @@ export default function KediPage() {
                     height={40}
                   />
                   <Image
-                    src="/images/cat-food.png"
-                    alt="Cat Food Complete & Balanced"
+                    src={animal === "dog" ? "/images/dog-food.png" : "/images/cat-food.png"}
+                    alt={`${animal === "dog" ? "Dog" : "Cat"} Food Complete & Balanced`}
                     width={140}
                     height={40}
                     style={{ height: "21px" }}

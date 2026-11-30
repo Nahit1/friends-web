@@ -4,9 +4,10 @@ import Image from "next/image";
 import { useState, use, useEffect } from "react";
 import { notFound } from "next/navigation";
 import { FiPlus, FiMinus, FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
-import products from "../../data/dryCatFood.json";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
+import { products, localize } from "../data/products";
+import { useLang } from "../i18n/LanguageProvider";
 
 type AccordionKey =
   | "aciklama"
@@ -14,29 +15,35 @@ type AccordionKey =
   | "analitikBilesenler"
   | "besleyiciIlaveler";
 
-const ACCORDION_ITEMS: { key: AccordionKey; label: string }[] = [
-  { key: "aciklama", label: "Ürün Açıklaması" },
-  { key: "icindekiler", label: "İçindekiler" },
-  { key: "analitikBilesenler", label: "Analitik Bileşenler" },
-  { key: "besleyiciIlaveler", label: "Besleyici İlaveler" },
+const ACCORDION_KEYS: AccordionKey[] = [
+  "aciklama",
+  "icindekiler",
+  "analitikBilesenler",
+  "besleyiciIlaveler",
 ];
 
-const FEATURES = [
-  { icon: "/images/Asset 1.svg", label: "Patates\nİçermez" },
-  { icon: "/images/Asset 2.svg", label: "Buğday\nİçermez" },
-  { icon: "/images/Asset 3.svg", label: "Soya\nİçermez" },
-  { icon: "/images/Asset 4.svg", label: "Kimyasal\nAroma\nİçermez" },
-  { icon: "/images/Asset 5.svg", label: "Renklendirici\nİçermez" },
-  { icon: "/images/Asset 6.svg", label: "Yapay\nTatlandırıcı\nİçermez" },
+const FEATURE_ICONS = [
+  "/images/Asset 1.svg",
+  "/images/Asset 2.svg",
+  "/images/Asset 3.svg",
+  "/images/Asset 4.svg",
+  "/images/Asset 5.svg",
+  "/images/Asset 6.svg",
 ];
 
-export default function KediDetailPage({
+export default function ProductDetailPage({
+  animal,
   params,
 }: {
+  animal: "cat" | "dog";
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
-  const product = products.find((p) => String(p.id) === id);
+  const { lang, t } = useLang();
+  const found = products.find(
+    (p) => String(p.id) === id && p.animal === animal
+  );
+  const product = found ? localize(found, lang) : undefined;
 
   const [openKey, setOpenKey] = useState<AccordionKey | null>("aciklama");
   const [currentImage, setCurrentImage] = useState(0);
@@ -329,7 +336,7 @@ export default function KediDetailPage({
             <div className="detail-image-card">
               <button
                 type="button"
-                aria-label="Önceki görsel"
+                aria-label={t.products.prevImage}
                 className="detail-arrow detail-arrow-left"
                 onClick={() =>
                   setCurrentImage(
@@ -353,7 +360,7 @@ export default function KediDetailPage({
               />
               <button
                 type="button"
-                aria-label="Sonraki görsel"
+                aria-label={t.products.nextImage}
                 className="detail-arrow detail-arrow-right"
                 onClick={() =>
                   setCurrentImage((i) => (i + 1) % galleryImages.length)
@@ -401,8 +408,8 @@ export default function KediDetailPage({
                 style={{ width: "290px", height: "90px", objectFit: "contain" }}
               />
               <Image
-                src="/images/cat-food.png"
-                alt="Cat Food Complete & Balanced"
+                src={animal === "dog" ? "/images/dog-food.png" : "/images/cat-food.png"}
+                alt={`${animal === "dog" ? "Dog" : "Cat"} Food Complete & Balanced`}
                 width={288}
                 height={90}
                 style={{ width: "288px", height: "90px", objectFit: "contain" }}
@@ -410,7 +417,8 @@ export default function KediDetailPage({
             </div>
 
             <div className="detail-accordion">
-              {ACCORDION_ITEMS.map(({ key, label }) => {
+              {ACCORDION_KEYS.map((key) => {
+                const label = t.products.accordion[key];
                 const open = openKey === key;
                 return (
                   <div key={key} className="acc-item">
@@ -437,33 +445,32 @@ export default function KediDetailPage({
           <div className="friends-inner">
             <div>
               <h2 className="friends-title">
-                GERÇEK DOSTLUK,
+                {t.products.friendshipTitle1}
                 <br />
-                GERÇEK BAKIM!
+                {t.products.friendshipTitle2}
               </h2>
               <p className="friends-text">
-                Friends ile patili dostun için sadece mama ve kum değil; sağlık,
-                mutluluk ve güven alırsınız.
+                {t.home.friendshipText1}
               </p>
               <p className="friends-text">
-                Doğal içerikler, kaliteli ürünler ve sevgi dolu bakım tek yerde:{" "}
+                {t.home.friendshipText2}{" "}
                 Friends
               </p>
               <p className="friends-text">
-                Çünkü onlar evcil hayvan değil, ailenin bir parçası.
+                {t.home.friendshipText3}
               </p>
             </div>
             <div className="friends-bags">
               <Image
                 src="/images/kopek 15kg kuzu.png"
-                alt="Köpek Maması"
+                alt={t.products.dogFoodAlt}
                 width={260}
                 height={340}
                 style={{ width: "auto", height: "521px", objectFit: "contain" }}
               />
               <Image
                 src="/images/kedi 15kg somon.png"
-                alt="Kedi Maması"
+                alt={t.products.catFoodAlt}
                 width={260}
                 height={340}
                 style={{ width: "auto", height: "521px", objectFit: "contain" }}
@@ -474,21 +481,13 @@ export default function KediDetailPage({
 
         <section className="why-section">
           <div className="why-inner">
-            <p className="why-eyebrow">Neden Friends?</p>
-            <h2 className="why-title">Az Tahıllı ve Sağlıklı Mama</h2>
+            <p className="why-eyebrow">{t.products.whyEyebrow}</p>
+            <h2 className="why-title">{t.products.whyTitle}</h2>
             <p className="why-paragraph">
-              Sevimli dostlarımızın doğal yaşam şartlarına uygun şekilde
-              beslenip, daha sağlıklı yaşayabilmeleri için beslenme
-              uzmanlarımızla birlikte, tahıl oranı düşürülmüş hipoalerjenik özel
-              bir formül hazırladık. Yüksek oranda sindirilebilir hayvansal
-              protein kaynaklarına sahip Friends, sindirim ve alerji
-              hassasiyetlerine karşı özel olarak geliştirilmiştir. Alerjik
-              reaksiyonlarla ilişkili olan sığır eti, süt ürünleri, buğday,
-              soya, patates, yapay tatlandırıcı, renklendirici, kimyasal aroma
-              ve GDO içermez!
+              {t.products.whyText}
             </p>
             <div className="why-features">
-              {FEATURES.map(({ icon, label }, i) => (
+              {FEATURE_ICONS.map((icon, i) => ({ icon, label: t.products.freeFrom[i] })).map(({ icon, label }, i) => (
                 <div key={i} className="why-feature">
                   <Image
                     src={icon}

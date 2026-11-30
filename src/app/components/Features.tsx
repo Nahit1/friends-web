@@ -1,6 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { blogPosts } from "../data/blog";
+import { useLang } from "../i18n/LanguageProvider";
 import { useState } from "react";
 import {
   GiChickenLeg,
@@ -21,6 +24,7 @@ const features = [
 ];
 
 export default function Features() {
+  const { lang, t } = useLang();
   const [kuruSlide, setKuruSlide] = useState(0);
   const [yasSlide, setYasSlide] = useState(0);
   const [kumSlide, setKumSlide] = useState(0);
@@ -456,9 +460,9 @@ export default function Features() {
                   lineHeight: 1.2,
                 }}
               >
-                Gerçek Dostluk,
+                {t.home.friendshipTitle1}
                 <br />
-                Gerçek Bakım!
+                {t.home.friendshipTitle2}
               </h2>
             </div>
 
@@ -480,8 +484,7 @@ export default function Features() {
                   lineHeight: 1.3,
                 }}
               >
-                Friends ile patili dostun için sadece mama ve kum değil; sağlık,
-                mutluluk ve güven alırsınız.
+                {t.home.friendshipText1}
               </p>
               <p
                 style={{
@@ -492,7 +495,7 @@ export default function Features() {
                   marginTop: "12px",
                 }}
               >
-                Doğal içerikler, kaliteli ürünler ve sevgi dolu bakım tek yerde:{" "}
+                {t.home.friendshipText2}{" "}
                 Friends
               </p>
               <p
@@ -504,7 +507,7 @@ export default function Features() {
                   marginTop: "12px",
                 }}
               >
-                Çünkü onlar evcil hayvan değil, ailenin bir parçası.
+                {t.home.friendshipText3}
               </p>
             </div>
 
@@ -541,7 +544,7 @@ export default function Features() {
                   boxShadow: "10px 10px 0 0 #0bbbef",
                 }}
               >
-                ÜRÜNLERE GİT
+                {t.home.goToProducts}
               </a>
             </div>
           </div>
@@ -641,11 +644,11 @@ export default function Features() {
             }}
           >
             {[
-              { num: 1, label: "Kemik ve diş\nsağlığını korur" },
-              { num: 2, label: "Parlak tüyler ve\nsağlıklı cilt" },
-              { num: 3, label: "Kolay\nsindirilebilir\nproteinler" },
-              { num: 4, label: "Vücut\nbağışıklığını\ndestekler" },
-              { num: 5, label: "Kalp ve göz\nsağlığını\ndestekler" },
+              { num: 1, label: t.home.features[0] },
+              { num: 2, label: t.home.features[1] },
+              { num: 3, label: t.home.features[2] },
+              { num: 4, label: t.home.features[3] },
+              { num: 5, label: t.home.features[4] },
             ].map((item) => (
               <div
                 key={item.num}
@@ -722,9 +725,9 @@ export default function Features() {
                   lineHeight: 1.2,
                 }}
               >
-                Patili dostlarınız için
+                {t.home.bestChoice1}
                 <br />
-                en iyi seçim{" "}
+                {t.home.bestChoice2}{" "}
                 <span style={{ fontStyle: "italic" }}>Friends...</span>
               </h2>
             </div>
@@ -742,18 +745,18 @@ export default function Features() {
               {[
                 {
                   src: "/images/149420.png",
-                  label: "Doğal İçerik",
-                  desc: "Katkısız formül, patili\ndostların sağlığı için\ngüvenle üretilir.",
+                  label: t.home.pillars[0].label,
+                  desc: t.home.pillars[0].desc,
                 },
                 {
                   src: "/images/2148949573.png",
-                  label: "Üstün Kalite",
-                  desc: "Her mama tanesi ve her\nkum tanesi kalite\nstandartlarına göre seçilir.",
+                  label: t.home.pillars[1].label,
+                  desc: t.home.pillars[1].desc,
                 },
                 {
                   src: "/images/2151182851.png",
-                  label: "Gerçek Güven",
-                  desc: "Veteriner onaylı ürünler,\niçiniz rahat etsin diye\nFriends'te.",
+                  label: t.home.pillars[2].label,
+                  desc: t.home.pillars[2].desc,
                 },
               ].map((item, i) => (
                 <div
@@ -858,7 +861,7 @@ export default function Features() {
                       marginTop: "67px",
                     }}
                   >
-                    ÜRÜNLERE GİT
+                    {t.home.goToProducts}
                   </a>
                 </div>
               ))}
@@ -887,7 +890,7 @@ export default function Features() {
               lineHeight: 1.2,
             }}
           >
-            Ürünlerimiz
+            {t.home.ourProducts}
           </h2>
         </div>
         {/* Oval şekil - container'ı kapsayan */}
@@ -928,7 +931,7 @@ export default function Features() {
                 textTransform: "uppercase",
               }}
             >
-              KURU MAMALAR
+              {t.home.dryFood}
             </p>
           </div>
 
@@ -963,15 +966,15 @@ export default function Features() {
                   {[
                     {
                       src: "/images/kedi 15kg steril.png",
-                      label: "Somonlu\nKedi Maması",
+                      label: t.home.dryFoodSlides[0],
                     },
                     {
                       src: "/images/kopek 15kg kuzu.png",
-                      label: "Tavuklu Yavru\nKedi Maması",
+                      label: t.home.dryFoodSlides[1],
                     },
                     {
                       src: "/images/kedi 15kg tavuklu.png",
-                      label: "Tavuklu\nKedi Maması",
+                      label: t.home.dryFoodSlides[2],
                     },
                   ].map((item, i) => (
                     <div
@@ -1079,7 +1082,7 @@ export default function Features() {
                 textTransform: "uppercase",
               }}
             >
-              YAŞ MAMALAR
+              {t.home.wetFood}
             </p>
           </div>
 
@@ -1113,15 +1116,15 @@ export default function Features() {
                   {[
                     {
                       src: "/images/kons kopek dana etli.png",
-                      label: "Somonlu\nKedi Maması",
+                      label: t.home.wetFoodSlides[0],
                     },
                     {
                       src: "/images/kons kedi tavuk.png",
-                      label: "Tavuklu Yavru\nKedi Maması",
+                      label: t.home.wetFoodSlides[1],
                     },
                     {
                       src: "/images/kons kedi somon.png",
-                      label: "Tavuklu\nKedi Maması",
+                      label: t.home.wetFoodSlides[2],
                     },
                   ].map((item, i) => (
                     <div
@@ -1229,7 +1232,7 @@ export default function Features() {
                 textTransform: "uppercase",
               }}
             >
-              KEDİ KUMLARI
+              {t.home.catLitter}
             </p>
           </div>
 
@@ -1262,11 +1265,11 @@ export default function Features() {
                   }}
                 >
                   {[
-                    { src: "/images/Mock.png", label: "Doğal\nKedi Kumu" },
-                    { src: "/images/Mock-1.png", label: "Lavanta\nKedi Kumu" },
+                    { src: "/images/Mock.png", label: t.home.litterSlides[0] },
+                    { src: "/images/Mock-1.png", label: t.home.litterSlides[1] },
                     {
                       src: "/images/Mock-2.png",
-                      label: "Bebek Pudrası\nKedi Kumu",
+                      label: t.home.litterSlides[2],
                     },
                   ].map((item, i) => (
                     <div
@@ -1382,27 +1385,19 @@ export default function Features() {
               justifyContent: "center",
             }}
           >
-            {[
-              {
-                src: "/images/Layer 4.png",
-                title: "Kedileri etkileyen yeme bozuklukları nelerdir?",
-                desc: "Çoğunlukla kediler yemeği sever fakat bazı kediler açısından yeme bozuklukları ciddi sağlık sorunlarına sebep...",
-              },
-              {
-                src: "/images/Layer 4.png",
-                title: "Kedileri etkileyen yeme bozuklukları nelerdir?",
-                desc: "Çoğunlukla kediler yemeği sever fakat bazı kediler açısından yeme bozuklukları ciddi sağlık sorunlarına sebep...",
-              },
-              {
-                src: "/images/Layer 4.png",
-                title: "Kedileri etkileyen yeme bozuklukları nelerdir?",
-                desc: "Çoğunlukla kediler yemeği sever fakat bazı kediler açısından yeme bozuklukları ciddi sağlık sorunlarına sebep...",
-              },
-            ].map((post, i) => (
-              <div
-                key={i}
+            {blogPosts.slice(0, 3).map((p) => ({
+              slug: p.slug,
+              src: p.image,
+              fit: p.imageFit ?? "cover",
+              title: p[lang].title,
+              desc: p[lang].description,
+            })).map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
                 className="blog-card"
                 style={{
+                  textDecoration: "none",
                   width: "450px",
                   maxWidth: "450px",
                   height: "745px",
@@ -1417,6 +1412,7 @@ export default function Features() {
                   className="blog-card-img"
                   style={{
                     position: "relative",
+                    backgroundColor: "#e8f1fb",
                     width: "100%",
                     height: "330px",
                     flexShrink: 0,
@@ -1429,7 +1425,12 @@ export default function Features() {
                     src={post.src}
                     alt={post.title}
                     fill
-                    style={{ objectFit: "cover", objectPosition: "center 10%" }}
+                    sizes="450px"
+                    style={{
+                      objectFit: post.fit,
+                      objectPosition: "center 10%",
+                      padding: post.fit === "contain" ? "24px" : 0,
+                    }}
                   />
                 </div>
                 <div
@@ -1457,17 +1458,21 @@ export default function Features() {
                   </h3>
                   <p
                     style={{
-                      marginTop: "30px",
+                      marginTop: "24px",
                       fontSize: "23px",
                       fontWeight: 400,
                       color: "white",
                       lineHeight: 1.2,
+                      display: "-webkit-box",
+                      WebkitLineClamp: 3,
+                      WebkitBoxOrient: "vertical",
+                      overflow: "hidden",
                     }}
                   >
                     {post.desc}
                   </p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 
@@ -1479,8 +1484,8 @@ export default function Features() {
               marginTop: "110px",
             }}
           >
-            <a
-              href="#"
+            <Link
+              href="/blog"
               className="cta-btn"
               style={{
                 display: "inline-flex",
@@ -1500,8 +1505,8 @@ export default function Features() {
                 boxShadow: "10px 10px 0 0 #0bbbef",
               }}
             >
-              TÜM İÇERİKLER
-            </a>
+              {t.home.allPosts}
+            </Link>
           </div>
         </div>
       </div>

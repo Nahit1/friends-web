@@ -2,19 +2,37 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useRouter, usePathname } from "next/navigation";
+import { useLang } from "../i18n/LanguageProvider";
+import ProductSearch from "./ProductSearch";
 import { FiArrowRight } from "react-icons/fi";
-import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
 
-const navLinks = [
-  { href: "#anasayfa", label: "Anasayfa" },
-  { href: "#kedi", label: "Kedi" },
-  { href: "#kopek", label: "Köpek" },
-  { href: "#blog", label: "Blog" },
-  { href: "#iletisim", label: "İletişim" },
-];
+const COMPANY = {
+  legalName:
+    "Doğashop Petshop Medikal İlaç ve Yem İthalat İhracat Tic. Ltd. Şti.",
+  phone: "+90 (544) 582 25 37",
+  phoneHref: "tel:+905445822537",
+  email: "info@friendspetproducts.com",
+  address: ["Atakent Mah. 3126 Sk. No: 11 B", "Atakum / SAMSUN"],
+  approvalDate: "08.12.2025",
+  approvalNo: "YK-TR-5501144",
+  instagram: "https://www.instagram.com/friendspetproduction/",
+};
+
 
 export default function Footer() {
   const [activeLink, setActiveLink] = useState("");
+  const router = useRouter();
+  const pathname = usePathname();
+  const { t } = useLang();
+  const navLinks = [
+    { href: "#anasayfa", label: t.nav.home },
+    { href: "/kedi", label: t.nav.cat },
+    { href: "/kopek", label: t.nav.dog },
+    { href: "#blog", label: t.nav.blog },
+    { href: "#iletisim", label: t.nav.contact },
+  ];
 
   return (
     <footer
@@ -23,7 +41,7 @@ export default function Footer() {
       style={{
         backgroundColor: "#004a9b",
         width: "100%",
-        height: "540px",
+        minHeight: "540px",
         display: "flex",
         flexDirection: "column",
       }}
@@ -35,6 +53,22 @@ export default function Footer() {
         .footer-link:hover {
           color: #0bbbef !important;
         }
+        .footer-contact {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          column-gap: 24px;
+          row-gap: 8px;
+          font-size: 22px;
+          font-weight: 500;
+          line-height: 1.35;
+        }
+        .footer-contact dt { color: #0bbbef; }
+        .footer-contact dd { color: white; margin: 0; }
+        .footer-contact a { color: inherit; text-decoration: none; transition: color 0.3s ease; }
+        .footer-contact a:hover { color: #0bbbef; }
+        .footer-legal { font-size: 14px; color: rgba(255, 255, 255, 0.7); margin-top: 6px; }
+        .footer-social { color: white; display: flex; align-items: center; transition: color 0.3s ease; }
+        .footer-social:hover { color: #0bbbef; }
         .footer-dot {
           transition: opacity 0.3s ease, transform 0.3s ease;
         }
@@ -55,8 +89,8 @@ export default function Footer() {
             height: 55px !important;
             font-size: 20px !important;
           }
-          .footer-contact p {
-            font-size: 20px !important;
+          .footer-contact {
+            font-size: 19px !important;
           }
         }
         @media (max-width: 1100px) {
@@ -76,6 +110,10 @@ export default function Footer() {
           }
           .footer-menu {
             display: none !important;
+          }
+          .footer-contact {
+            text-align: left;
+            justify-content: center;
           }
           .footer-input-section {
             margin-left: 0 !important;
@@ -101,8 +139,9 @@ export default function Footer() {
             width: 150px !important;
             height: 107px !important;
           }
-          .footer-contact p {
-            font-size: 18px !important;
+          .footer-contact {
+            font-size: 16px !important;
+            column-gap: 14px !important;
           }
           .footer-input-section {
             max-width: 300px !important;
@@ -118,6 +157,7 @@ export default function Footer() {
             flex-direction: column !important;
             gap: 15px !important;
             text-align: center !important;
+            padding: 24px 20px !important;
           }
         }
       `}</style>
@@ -143,27 +183,22 @@ export default function Footer() {
               height={143}
               style={{ width: "200px", height: "143px", objectFit: "contain" }}
             />
-            <div
-              className="footer-contact"
-              style={{
-                marginTop: "40px",
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              <p style={{ fontSize: "24px", fontWeight: 500 }}>
-                <span style={{ color: "#0bbbef" }}>Telefon</span>
-                <span style={{ color: "white", marginLeft: "20px" }}>
-                  +90212 347 2681
-                </span>
-              </p>
-              <p style={{ fontSize: "24px", fontWeight: 500 }}>
-                <span style={{ color: "#0bbbef" }}>Email</span>
-                <span style={{ color: "white", marginLeft: "36px" }}>
-                  bilgi@friends.com
-                </span>
-              </p>
-            </div>
+            <dl className="footer-contact" style={{ marginTop: "40px" }}>
+              <dt>{t.footer.phone}</dt>
+              <dd>
+                <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+              </dd>
+              <dt>{t.footer.email}</dt>
+              <dd>
+                <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+              </dd>
+              <dt>{t.footer.address}</dt>
+              <dd>
+                {COMPANY.address[0]}
+                <br />
+                {COMPANY.address[1]}
+              </dd>
+            </dl>
           </div>
 
           {/* Sağ - Menü linkleri */}
@@ -194,6 +229,16 @@ export default function Footer() {
                 onClick={(e) => {
                   e.preventDefault();
                   setActiveLink(link.href);
+                  // Sayfa bağlantısı (/kedi, /kopek) ya da ana sayfa dışındaysak
+                  // ana sayfadaki bölüme git.
+                  if (!link.href.startsWith("#")) {
+                    router.push(link.href);
+                    return;
+                  }
+                  if (pathname !== "/") {
+                    router.push(link.href === "#anasayfa" ? "/" : "/" + link.href);
+                    return;
+                  }
                   const el = document.querySelector(link.href);
                   if (el)
                     el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -235,7 +280,7 @@ export default function Footer() {
                 marginLeft: "20px",
               }}
             >
-              Bizden Haberdar Olun
+              {t.footer.newsletter}
             </p>
             <div
               style={{
@@ -243,10 +288,9 @@ export default function Footer() {
                 width: "100%",
               }}
             >
-              <input
-                type="text"
-                placeholder="Ürün Ara"
-                style={{
+              <ProductSearch
+                dropdown="up"
+                inputStyle={{
                   fontFamily: "Arial, Helvetica, sans-serif",
                   width: "100%",
                   height: "65px",
@@ -259,9 +303,7 @@ export default function Footer() {
                   color: "white",
                   outline: "none",
                 }}
-              />
-              <button
-                style={{
+                buttonStyle={{
                   position: "absolute",
                   right: "3px",
                   top: "50%",
@@ -277,9 +319,8 @@ export default function Footer() {
                   cursor: "pointer",
                   marginRight: "3px",
                 }}
-              >
-                <FiArrowRight size={25} color="white" strokeWidth={3} />
-              </button>
+                buttonIcon={<FiArrowRight size={25} color="white" strokeWidth={3} />}
+              />
             </div>
           </div>
         </div>
@@ -295,43 +336,40 @@ export default function Footer() {
       />
 
       {/* Alt bölüm - 130px */}
-      <div style={{ height: "130px", flexShrink: 0 }}>
+      <div style={{ minHeight: "130px", flexShrink: 0, display: "flex" }}>
         <div
           className="footer-bottom"
           style={{
             maxWidth: "1420px",
             margin: "0 auto",
-            padding: "0px 100px 0px 160px",
-            height: "100%",
+            padding: "24px 100px 24px 160px",
+            width: "100%",
+            gap: "30px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
           }}
         >
-          <p style={{ fontSize: "18px", color: "white", fontWeight: 400 }}>
-            Tüm Hakları Saklıdır. Friends 2026
-          </p>
-          <div style={{ display: "flex", gap: "20px" }}>
-            {[
-              { icon: <FaFacebookF size={20} />, href: "#" },
-              { icon: <FaInstagram size={20} />, href: "#" },
-              { icon: <FaTwitter size={20} />, href: "#" },
-              { icon: <FaYoutube size={20} />, href: "#" },
-            ].map((social, i) => (
-              <a
-                key={i}
-                href={social.href}
-                style={{
-                  color: "white",
-                  textDecoration: "none",
-                  display: "flex",
-                  alignItems: "center",
-                }}
-              >
-                {social.icon}
-              </a>
-            ))}
+          <div>
+            <p style={{ fontSize: "18px", color: "white", fontWeight: 400 }}>
+              {t.footer.rights}
+            </p>
+            <p className="footer-legal">
+              {COMPANY.legalName}
+              <br />
+              {t.footer.approvalDate}: {COMPANY.approvalDate} | {t.footer.approvalNo}:{" "}
+              {COMPANY.approvalNo}
+            </p>
           </div>
+          <a
+            href={COMPANY.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="footer-social"
+          >
+            <FaInstagram size={26} />
+          </a>
         </div>
       </div>
     </footer>

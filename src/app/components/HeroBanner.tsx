@@ -6,9 +6,16 @@ export default function HeroBanner() {
   useEffect(() => {
     const prev = document.documentElement.style.scrollBehavior;
     document.documentElement.style.scrollBehavior = "auto";
-    window.scrollTo(0, 0);
+    // Başka bir sayfadan "/#iletisim" gibi bir bölüme gelindiyse oraya git,
+    // yoksa sayfanın en üstüne dön.
+    const target = window.location.hash
+      ? document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+      : null;
+    const scroll = () =>
+      target ? target.scrollIntoView({ block: "start" }) : window.scrollTo(0, 0);
+    scroll();
     requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
+      scroll();
       document.documentElement.style.scrollBehavior = prev;
     });
   }, []);
