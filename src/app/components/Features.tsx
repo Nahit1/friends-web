@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { blogPosts } from "../data/blog";
+import { products, productHref, shortLabel, type Product } from "../data/products";
+import type { Lang } from "../i18n/dictionary";
 import { useLang } from "../i18n/LanguageProvider";
 import { useState } from "react";
 import {
@@ -23,11 +25,34 @@ const features = [
   { icon: <GiHeartBeats size={28} />, title: "Sağlık" },
 ];
 
+// Ana sayfa "Ürünlerimiz" vitrinlerinde gösterilecek ürünler (products.json id'leri).
+const SHOWCASE = {
+  kuru: [1, 3, 2, 6, 4, 5, 19, 20, 22],
+  yas: [11, 12, 13, 14, 23, 24, 25],
+  kum: [15, 16, 17, 18],
+};
+const PER_SLIDE = 3;
+
+/** Ürünleri 3'erli slaytlara böler; son slayt eksikse baştaki ürünlerle tamamlanır. */
+function toSlides(ids: number[], lang: Lang) {
+  const items = ids.map((id) => {
+    const product = products.find((p) => p.id === id) as Product;
+    return { product, src: product.image, label: shortLabel(product, lang) };
+  });
+  const count = Math.ceil(items.length / PER_SLIDE);
+  return Array.from({ length: count }, (_, s) =>
+    Array.from({ length: PER_SLIDE }, (_, i) => items[(s * PER_SLIDE + i) % items.length]),
+  );
+}
+
 export default function Features() {
   const { lang, t } = useLang();
   const [kuruSlide, setKuruSlide] = useState(0);
   const [yasSlide, setYasSlide] = useState(0);
   const [kumSlide, setKumSlide] = useState(0);
+  const kuruSlides = toSlides(SHOWCASE.kuru, lang);
+  const yasSlides = toSlides(SHOWCASE.yas, lang);
+  const kumSlides = toSlides(SHOWCASE.kum, lang);
 
   return (
     <section
@@ -953,7 +978,7 @@ export default function Features() {
                 transform: `translateX(-${kuruSlide * 100}%)`,
               }}
             >
-              {[0, 1, 2].map((slideIndex) => (
+              {kuruSlides.map((slide, slideIndex) => (
                 <div
                   key={slideIndex}
                   style={{
@@ -963,27 +988,16 @@ export default function Features() {
                     width: "100%",
                   }}
                 >
-                  {[
-                    {
-                      src: "/images/kedi 15kg steril.png",
-                      label: t.home.dryFoodSlides[0],
-                    },
-                    {
-                      src: "/images/kopek 15kg kuzu.png",
-                      label: t.home.dryFoodSlides[1],
-                    },
-                    {
-                      src: "/images/kedi 15kg tavuklu.png",
-                      label: t.home.dryFoodSlides[2],
-                    },
-                  ].map((item, i) => (
-                    <div
+                  {slide.map((item, i) => (
+                    <Link
                       key={i}
+                      href={productHref(item.product)}
                       style={{
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
                         width: "180px",
+                        textDecoration: "none",
                       }}
                     >
                       <Image
@@ -1010,7 +1024,7 @@ export default function Features() {
                       >
                         {item.label}
                       </p>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               ))}
@@ -1027,7 +1041,7 @@ export default function Features() {
             marginLeft: "890px",
           }}
         >
-          {[0, 1, 2].map((dotIndex) => (
+          {kuruSlides.map((_, dotIndex) => (
             <button
               key={dotIndex}
               onClick={() => setKuruSlide(dotIndex)}
@@ -1103,7 +1117,7 @@ export default function Features() {
                 transform: `translateX(-${yasSlide * 100}%)`,
               }}
             >
-              {[0, 1, 2].map((slideIndex) => (
+              {yasSlides.map((slide, slideIndex) => (
                 <div
                   key={slideIndex}
                   style={{
@@ -1113,27 +1127,16 @@ export default function Features() {
                     width: "100%",
                   }}
                 >
-                  {[
-                    {
-                      src: "/images/kons kopek dana etli.png",
-                      label: t.home.wetFoodSlides[0],
-                    },
-                    {
-                      src: "/images/kons kedi tavuk.png",
-                      label: t.home.wetFoodSlides[1],
-                    },
-                    {
-                      src: "/images/kons kedi somon.png",
-                      label: t.home.wetFoodSlides[2],
-                    },
-                  ].map((item, i) => (
-                    <div
+                  {slide.map((item, i) => (
+                    <Link
                       key={i}
+                      href={productHref(item.product)}
                       style={{
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
                         width: "180px",
+                        textDecoration: "none",
                       }}
                     >
                       <Image
@@ -1160,7 +1163,7 @@ export default function Features() {
                       >
                         {item.label}
                       </p>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               ))}
@@ -1177,7 +1180,7 @@ export default function Features() {
             marginLeft: "890px",
           }}
         >
-          {[0, 1, 2].map((dotIndex) => (
+          {yasSlides.map((_, dotIndex) => (
             <button
               key={dotIndex}
               onClick={() => setYasSlide(dotIndex)}
@@ -1254,7 +1257,7 @@ export default function Features() {
                 transform: `translateX(-${kumSlide * 100}%)`,
               }}
             >
-              {[0, 1, 2].map((slideIndex) => (
+              {kumSlides.map((slide, slideIndex) => (
                 <div
                   key={slideIndex}
                   style={{
@@ -1264,21 +1267,16 @@ export default function Features() {
                     width: "100%",
                   }}
                 >
-                  {[
-                    { src: "/images/Mock.png", label: t.home.litterSlides[0] },
-                    { src: "/images/Mock-1.png", label: t.home.litterSlides[1] },
-                    {
-                      src: "/images/Mock-2.png",
-                      label: t.home.litterSlides[2],
-                    },
-                  ].map((item, i) => (
-                    <div
+                  {slide.map((item, i) => (
+                    <Link
                       key={i}
+                      href={productHref(item.product)}
                       style={{
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
                         width: "180px",
+                        textDecoration: "none",
                       }}
                     >
                       <Image
@@ -1305,7 +1303,7 @@ export default function Features() {
                       >
                         {item.label}
                       </p>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               ))}
@@ -1322,7 +1320,7 @@ export default function Features() {
             marginLeft: "890px",
           }}
         >
-          {[0, 1, 2].map((dotIndex) => (
+          {kumSlides.map((_, dotIndex) => (
             <button
               key={dotIndex}
               onClick={() => setKumSlide(dotIndex)}

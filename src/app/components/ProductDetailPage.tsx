@@ -57,7 +57,8 @@ export default function ProductDetailPage({
 
   if (!product) notFound();
 
-  const galleryImages = Array.from({ length: 5 }, () => product.image);
+  // ÜrünDetayGörselleri klasöründeki kare tanıtım görselleri (kendi zeminleri var).
+  const galleryImages = product.gallery;
   const why = t.products.why[product.type as keyof typeof t.products.why];
 
   const toggle = (k: AccordionKey) => setOpenKey(openKey === k ? null : k);
@@ -82,18 +83,20 @@ export default function ProductDetailPage({
             background: white;
             border: 1px solid #f0f0f0;
             border-radius: 24px;
-            padding: 30px;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 660px;
+            aspect-ratio: 1 / 1;
+            max-height: 660px;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
           }
           .detail-image-card img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
           }
+
           .detail-arrow {
             position: absolute;
             top: 50%;
@@ -126,11 +129,13 @@ export default function ProductDetailPage({
             margin-top: 22px;
           }
           .detail-thumb {
-            flex: 1;
+            /* Her zaman 4'lü sıra genişliği; az görselli ürünlerde (kum) kutular büyümesin. */
+            flex: 0 0 calc((100% - 3 * 14px) / 4);
+            min-width: 0;
             background: white;
             border: 1px solid #f0f0f0;
             border-radius: 14px;
-            padding: 14px;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -144,10 +149,11 @@ export default function ProductDetailPage({
             box-shadow: 0 0 0 2px rgba(11, 187, 239, 0.25);
           }
           .detail-thumb img {
-            max-width: 80%;
-            max-height: 80%;
-            object-fit: contain;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
           }
+
           .detail-title {
             font-family: var(--font-signika), Arial, Helvetica, sans-serif;
             font-size: 44px;
@@ -343,12 +349,13 @@ export default function ProductDetailPage({
               <Image
                 src={galleryImages[currentImage]}
                 alt={product.title}
-                width={520}
-                height={520}
+                width={680}
+                height={680}
+                sizes="(max-width: 1100px) 100vw, 680px"
                 style={{
                   width: "100%",
                   height: "100%",
-                  objectFit: "contain",
+                  objectFit: "cover",
                 }}
                 priority
               />
@@ -375,13 +382,7 @@ export default function ProductDetailPage({
                     alt={`${product.title} ${i + 1}`}
                     width={140}
                     height={140}
-                    style={{
-                      width: "auto",
-                      height: "auto",
-                      maxWidth: "100%",
-                      maxHeight: "100%",
-                      objectFit: "contain",
-                    }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                 </div>
               ))}

@@ -62,17 +62,6 @@ const tr = {
     dryFood: "KURU MAMALAR",
     wetFood: "YAŞ MAMALAR",
     catLitter: "KEDİ KUMLARI",
-    dryFoodSlides: [
-      "Somonlu\nKedi Maması",
-      "Tavuklu Yavru\nKedi Maması",
-      "Tavuklu\nKedi Maması",
-    ],
-    wetFoodSlides: [
-      "Somonlu\nKedi Maması",
-      "Tavuklu Yavru\nKedi Maması",
-      "Tavuklu\nKedi Maması",
-    ],
-    litterSlides: ["Doğal\nKedi Kumu", "Lavanta\nKedi Kumu", "Bebek Pudrası\nKedi Kumu"],
     allPosts: "TÜM İÇERİKLER",
   },
   products: {
@@ -185,17 +174,6 @@ const en: Dictionary = {
     dryFood: "DRY FOOD",
     wetFood: "WET FOOD",
     catLitter: "CAT LITTER",
-    dryFoodSlides: [
-      "Salmon\nCat Food",
-      "Chicken\nKitten Food",
-      "Chicken\nCat Food",
-    ],
-    wetFoodSlides: [
-      "Salmon\nCat Food",
-      "Chicken\nKitten Food",
-      "Chicken\nCat Food",
-    ],
-    litterSlides: ["Natural\nCat Litter", "Lavender\nCat Litter", "Baby Powder\nCat Litter"],
     allPosts: "ALL POSTS",
   },
   products: {
