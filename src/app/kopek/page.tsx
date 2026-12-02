@@ -9,6 +9,7 @@ export default function KopekPage({
     <ProductListPage
       animal="dog"
       basePath="/kopek"
+      hero={{ src: "/images/kopek.png", alt: "Köpek" }}
       searchParams={searchParams}
     />
   );

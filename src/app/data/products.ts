@@ -12,6 +12,17 @@ export const localize = (p: Product, lang: Lang) =>
 export const productHref = (p: Product) =>
   `/${p.animal === "cat" ? "kedi" : "kopek"}/${p.id}`;
 
+/**
+ * Ürün serisinin logosu: Premium mamalar (kuru + konserve) → Premium,
+ * Eco+Plus serisi → Eco+Plus, kedi kumları → logo yok.
+ */
+export function seriesBadge(p: Product): { src: string; alt: string } | null {
+  if (p.type === "kum") return null;
+  if (p.en.title.includes("Eco+Plus"))
+    return { src: "/images/eco-plus.png", alt: "Eco Plus" };
+  return { src: "/images/premiumlogo.png", alt: "Premium" };
+}
+
 const FLAVORS: [string, string][] = [
   ["Chicken", "Tavuklu"],
   ["Lamb", "Kuzu Etli"],

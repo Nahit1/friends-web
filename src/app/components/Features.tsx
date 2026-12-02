@@ -599,6 +599,7 @@ export default function Features() {
               <div style={{ position: "absolute", left: 0 }}>
                 <Image
                   src="/images/kopek 15kg kuzu.png"
+                  unoptimized
                   alt="Köpek 15kg Kuzu"
                   width={220}
                   height={500}
@@ -619,6 +620,7 @@ export default function Features() {
               >
                 <Image
                   src="/images/kedi 15kg somon.png"
+                  unoptimized
                   alt="Kedi 15kg Somon"
                   width={220}
                   height={500}
@@ -1003,11 +1005,12 @@ export default function Features() {
                       <Image
                         src={item.src}
                         alt={item.label}
-                        width={180}
-                        height={350}
+                        width={170}
+                        height={330}
+                        unoptimized
                         style={{
-                          width: "180px",
-                          height: "350px",
+                          width: "170px",
+                          height: "330px",
                           objectFit: "contain",
                         }}
                       />
@@ -1142,11 +1145,12 @@ export default function Features() {
                       <Image
                         src={item.src}
                         alt={item.label}
-                        width={180}
-                        height={350}
+                        width={170}
+                        height={330}
+                        unoptimized
                         style={{
-                          width: "180px",
-                          height: "350px",
+                          width: "170px",
+                          height: "330px",
                           objectFit: "contain",
                         }}
                       />
@@ -1282,11 +1286,12 @@ export default function Features() {
                       <Image
                         src={item.src}
                         alt={item.label}
-                        width={180}
-                        height={350}
+                        width={170}
+                        height={330}
+                        unoptimized
                         style={{
-                          width: "180px",
-                          height: "350px",
+                          width: "170px",
+                          height: "330px",
                           objectFit: "contain",
                         }}
                       />

@@ -4,7 +4,8 @@ import Image from "next/image";
 import { use, useEffect, useRef, useState } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import { products as allProducts, localize } from "../data/products";
+import LitterBadge from "./LitterBadge";
+import { products as allProducts, localize, seriesBadge } from "../data/products";
 import { useLang } from "../i18n/LanguageProvider";
 
 type Props = {
@@ -367,19 +368,25 @@ export default function ProductListPage({
                   />
                 </div>
                 <div className="kedi-product-badges">
-                  <Image
-                    src="/images/eco-plus.png"
-                    alt="Eco Plus"
-                    width={120}
-                    height={40}
-                  />
-                  <Image
-                    src={animal === "dog" ? "/images/dog-food.png" : "/images/cat-food.png"}
-                    alt={`${animal === "dog" ? "Dog" : "Cat"} Food Complete & Balanced`}
-                    width={140}
-                    height={40}
-                    style={{ height: "21px" }}
-                  />
+                  {seriesBadge(p) && (
+                    <Image
+                      src={seriesBadge(p)!.src}
+                      alt={seriesBadge(p)!.alt}
+                      width={120}
+                      height={40}
+                    />
+                  )}
+                  {p.type === "kum" ? (
+                    <LitterBadge height={26} />
+                  ) : (
+                    <Image
+                      src={animal === "dog" ? "/images/dog-food.png" : "/images/cat-food.png"}
+                      alt={`${animal === "dog" ? "Dog" : "Cat"} Food Complete & Balanced`}
+                      width={140}
+                      height={40}
+                      style={{ height: "21px" }}
+                    />
+                  )}
                 </div>
                 <p className="kedi-product-title">
                   {(() => {

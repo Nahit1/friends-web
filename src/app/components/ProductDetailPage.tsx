@@ -6,7 +6,8 @@ import { notFound } from "next/navigation";
 import { FiPlus, FiMinus, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import { products, localize } from "../data/products";
+import LitterBadge from "./LitterBadge";
+import { products, localize, seriesBadge } from "../data/products";
 import { useLang } from "../i18n/LanguageProvider";
 
 type AccordionKey =
@@ -17,15 +18,6 @@ const ACCORDION_KEYS: AccordionKey[] = [
   "icindekiler",
   "analitikBilesenler",
   "besleyiciIlaveler",
-];
-
-const FEATURE_ICONS = [
-  "/images/Asset 1.svg",
-  "/images/Asset 2.svg",
-  "/images/Asset 3.svg",
-  "/images/Asset 4.svg",
-  "/images/Asset 5.svg",
-  "/images/Asset 6.svg",
 ];
 
 export default function ProductDetailPage({
@@ -59,7 +51,12 @@ export default function ProductDetailPage({
 
   // ÜrünDetayGörselleri klasöründeki kare tanıtım görselleri (kendi zeminleri var).
   const galleryImages = product.gallery;
-  const why = t.products.why[product.type as keyof typeof t.products.why];
+
+  // "Ürün Açıklaması": ürün türüne göre (kuru / yaş / kum) ortak tanıtım metni.
+  const description =
+    t.products.why[product.type as keyof typeof t.products.why].text;
+
+  const badge = seriesBadge(product);
 
   const toggle = (k: AccordionKey) => setOpenKey(openKey === k ? null : k);
 
@@ -215,25 +212,26 @@ export default function ProductDetailPage({
 
           .friends-section {
             background: #ececec;
-            margin-top: 160px;
-            padding-bottom: 60px;
+            margin: 220px 0 120px;
+            padding: 70px 0;
           }
           .friends-inner {
             max-width: 1420px;
             margin: 0 auto;
-            padding: 0 60px;
+            padding: 0 60px 0 160px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr auto;
             gap: 60px;
             align-items: center;
           }
           .friends-title {
-            font-family: var(--font-signika), Arial, Helvetica, sans-serif;
-            font-size: 60px;
-            font-weight: 500;
+            font-family: var(--font-cinzel), "Times New Roman", serif;
+            font-size: 50px;
+            font-weight: 600;
             color: #064597;
             line-height: 1.15;
             letter-spacing: 1px;
+            text-transform: none;
             margin-bottom: 32px;
           }
           .friends-text {
@@ -242,62 +240,23 @@ export default function ProductDetailPage({
             color: #404040;
             line-height: 1.3;
             margin-bottom: 18px;
-            max-width: 520px;
+            max-width: 560px;
           }
-          .friends-bags {
-            display: flex;
-            justify-content: center;
-            align-items: end;
-            gap: 0;
+          /* Yuvarlak görsel gri bandın üstünden taşar (tasarımdaki gibi). */
+          .friends-photo {
             position: relative;
-          }
-          .friends-bags img:first-child { transform: translate(120px, -25px); z-index: 1; }
-          .friends-bags img:last-child { z-index: 2; }
-
-          .why-section {
-            background: white;
-            padding: 80px 0 100px;
-          }
-          .why-inner {
-            max-width: 1420px;
-            margin: 0 auto;
-            padding: 0 40px;
-            text-align: center;
-          }
-          .why-title {
-            font-family: var(--font-signika), Arial, Helvetica, sans-serif;
-            font-size: 30px;
-            font-weight: 700;
-            color: #535353;
-            margin-bottom: 20px;
-          }
-          .why-paragraph {
-            font-size: 15px;
-            color: #535353;
-            line-height: 1.7;
-            max-width: 1420px;
-            margin: 0 auto 50px;
-          }
-          .why-features {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 24px;
-          }
-          .why-feature {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-          }
-          .why-feature-label {
-            font-size: 14px;
-            color: #b08653;
-            font-weight: 700;
-            text-align: center;
-            line-height: 1.3;
-            white-space: pre-line;
+            width: 520px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: -110px 80px -20px 0;
           }
 
+          @media (max-width: 1400px) {
+            .friends-inner { padding: 0 40px 0 80px; gap: 40px; }
+            .friends-title { font-size: 42px; }
+            .friends-photo { width: 420px; margin: -90px 20px -20px 0; }
+          }
           @media (max-width: 1100px) {
             .detail-top {
               grid-template-columns: 1fr;
@@ -305,28 +264,24 @@ export default function ProductDetailPage({
               gap: 40px;
             }
             .detail-title { font-size: 28px; }
+            .friends-section { margin: 120px 0 80px; padding: 60px 0; }
             .friends-inner {
               grid-template-columns: 1fr;
               padding: 0 30px;
               text-align: center;
+              justify-items: center;
             }
+            .friends-photo { width: 420px; max-width: 100%; margin: 0; }
             .friends-text { margin-left: auto; margin-right: auto; }
             .friends-title { font-size: 34px; }
-            .why-features {
-              grid-template-columns: repeat(3, 1fr);
-              row-gap: 36px;
-            }
           }
           @media (max-width: 600px) {
             .detail-top { padding: 30px 16px 16px; }
             .detail-title { font-size: 22px; }
             .detail-badges { gap: 5px; flex-wrap: wrap; }
-            .friends-section { padding: 50px 0; }
+            .friends-section { margin: 80px 0 60px; padding: 50px 0; }
             .friends-title { font-size: 26px; }
-            .why-section { padding: 50px 0 60px; }
-            .why-features { grid-template-columns: repeat(2, 1fr); }
-            .friends-bags img { width: 140px !important; height: auto !important; }
-            .friends-bags img:first-child { transform: translateX(20px); }
+            .friends-photo { width: 280px; }
           }
         `}</style>
 
@@ -395,24 +350,30 @@ export default function ProductDetailPage({
             </h1>
 
             <div className="detail-badges">
-              <Image
-                src="/images/eco-plus.png"
-                alt="Eco Plus"
-                width={290}
-                height={90}
-                style={{ width: "290px", height: "90px", objectFit: "contain" }}
-              />
-              <Image
-                src={
-                  animal === "dog"
-                    ? "/images/dog-food.png"
-                    : "/images/cat-food.png"
-                }
-                alt={`${animal === "dog" ? "Dog" : "Cat"} Food Complete & Balanced`}
-                width={288}
-                height={90}
-                style={{ width: "288px", height: "90px", objectFit: "contain" }}
-              />
+              {badge && (
+                <Image
+                  src={badge.src}
+                  alt={badge.alt}
+                  width={290}
+                  height={90}
+                  style={{ width: "290px", height: "90px", objectFit: "contain" }}
+                />
+              )}
+              {product.type === "kum" ? (
+                <LitterBadge height={90} />
+              ) : (
+                <Image
+                  src={
+                    animal === "dog"
+                      ? "/images/dog-food.png"
+                      : "/images/cat-food.png"
+                  }
+                  alt={`${animal === "dog" ? "Dog" : "Cat"} Food Complete & Balanced`}
+                  width={288}
+                  height={90}
+                  style={{ width: "288px", height: "90px", objectFit: "contain" }}
+                />
+              )}
             </div>
 
             <div className="detail-accordion">
@@ -432,7 +393,11 @@ export default function ProductDetailPage({
                         {open ? <FiMinus size={20} /> : <FiPlus size={20} />}
                       </span>
                     </button>
-                    {open && <div className="acc-body">{product[key]}</div>}
+                    {open && (
+                      <div className="acc-body">
+                        {key === "aciklama" ? description : product[key]}
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -444,58 +409,26 @@ export default function ProductDetailPage({
           <div className="friends-inner">
             <div>
               <h2 className="friends-title">
-                {t.products.friendshipTitle1}
+                {t.home.friendshipTitle1}
                 <br />
-                {t.products.friendshipTitle2}
+                {t.home.friendshipTitle2}
               </h2>
               <p className="friends-text">{t.home.friendshipText1}</p>
               <p className="friends-text">{t.home.friendshipText2} Friends</p>
               <p className="friends-text">{t.home.friendshipText3}</p>
             </div>
-            <div className="friends-bags">
+            <div className="friends-photo">
               <Image
-                src="/images/kopek 15kg kuzu.png"
-                alt={t.products.dogFoodAlt}
-                width={260}
-                height={340}
-                style={{ width: "auto", height: "521px", objectFit: "contain" }}
-              />
-              <Image
-                src="/images/kedi 15kg somon.png"
-                alt={t.products.catFoodAlt}
-                width={260}
-                height={340}
-                style={{ width: "auto", height: "521px", objectFit: "contain" }}
+                src="/images/detayrevizegorsel.jpeg"
+                alt={`${t.products.dogFoodAlt} / ${t.products.catFoodAlt}`}
+                fill
+                sizes="(max-width: 600px) 280px, (max-width: 1100px) 420px, 520px"
+                style={{ objectFit: "cover", objectPosition: "45% 60%" }}
               />
             </div>
           </div>
         </section>
 
-        <section className="why-section">
-          <div className="why-inner">
-            <h2 className="why-title">{why.title}</h2>
-            <p className="why-paragraph">{why.text}</p>
-            {/* "İçermez" ikonları mamalara ait; kedi kumunda gösterilmez. */}
-            {product.type !== "kum" && (
-              <div className="why-features">
-                {FEATURE_ICONS.map((icon, i) => ({
-                  icon,
-                  label: t.products.freeFrom[i],
-                })).map(({ icon, label }, i) => (
-                  <div key={i} className="why-feature">
-                    <Image
-                      src={icon}
-                      alt={label.replace(/\n/g, " ")}
-                      width={90}
-                      height={90}
-                    />
-                    <span className="why-feature-label">{label}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
       </main>
 
       <Footer />
